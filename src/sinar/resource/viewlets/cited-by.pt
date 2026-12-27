@@ -22,7 +22,7 @@
             <td tal:content="obj/description"></td>
             <td><dl tal:repeat="link python:view.cited_by_links(obj)">
                     <dd tal:condition="python:link.Type()=='Link'">
-                        <a  tal:attributes="href link/remoteUrl"
+                        <a  tal:attributes="href python:view.link_url(link)"
                             tal:content="link/title"></a> 
                     </dd>
                     <dd tal:condition="python:link.Type()=='File'">

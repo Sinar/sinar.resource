@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
 
 from collective.relationhelpers import api
-from plone.app.layout.viewlets import ViewletBase
+from sinar.resource.viewlets import CitationViewlet
 
 
-class Cites(ViewletBase):
+class Cites(CitationViewlet):
 
     def cites(self):
         """Get objects that this item cites, sort by effective date
