@@ -2,12 +2,12 @@
 
 from collective.relationhelpers import api as api_relations
 from plone import api
-from plone.app.layout.viewlets import ViewletBase
+from sinar.resource.viewlets import CitationViewlet
 from zope.component import getUtility
 from zope.schema.interfaces import IVocabularyFactory
 
 
-class CitedBy(ViewletBase):
+class CitedBy(CitationViewlet):
 
     def resource_type_title(self, value):
 

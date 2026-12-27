@@ -24,9 +24,10 @@
                 <dl>
                     <dd tal:condition="python:obj.Type()=='Resource'"
                         tal:repeat="item obj/listFolderContents">
-                        <a tal:condition="python:item.Type()=='Link'"
-                           tal:attributes="href item/remoteUrl"
-                           tal:content="item/remoteUrl">
+                        <a tal:define="url python:view.link_url(item) if item.Type() == 'Link' else None"
+                           tal:condition="url"
+                           tal:attributes="href url"
+                           tal:content="url">
                         </a>
                     </dd>
                 </dl>
